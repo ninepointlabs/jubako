@@ -117,6 +117,7 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: appimage
           path: |
@@ -124,6 +125,7 @@ jobs:
             src/dist/jubako-*-x86_64.AppImage.zsync
             src/dist/jubako-*-x86_64.AppImage.sha256
           if-no-files-found: error
+          retention-days: 1
 
   attach:
     needs: build
